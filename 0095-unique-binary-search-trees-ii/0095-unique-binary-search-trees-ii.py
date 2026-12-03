@@ -18,19 +18,18 @@ class Solution:
             if start > end:
                 return [None]
 
-            all_trees: List[Optional[TreeNode]] = []
-
+            trees: List[Optional[TreeNode]] = []
             for root_val in range(start, end + 1):
                 left_subtrees = build(start, root_val - 1)
                 right_subtrees = build(root_val + 1, end)
 
-                for left_node in left_subtrees:
-                    for right_node in right_subtrees:
+                for left_child in left_subtrees:
+                    for right_child in right_subtrees:
                         root = TreeNode(root_val)
-                        root.left = left_node
-                        root.right = right_node
-                        all_trees.append(root)
+                        root.left = left_child
+                        root.right = right_child
+                        trees.append(root)
 
-            return all_trees
+            return trees
 
         return build(1, n)
